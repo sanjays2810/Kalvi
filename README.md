@@ -1,92 +1,371 @@
-# KALVI – Career Guidance Platform (Advanced Java: Servlets + JSP + JDBC + MySQL)
+# 🎓 KALVI – Career Guidance Platform
 
-Kalvi helps students after 12th standard (especially in Tamil Nadu) choose a course, explore careers, check government-exam eligibility and print a personalised roadmap.
+**A Smart Career Guidance Platform for Students After 12th Standard**
 
-## 1. Features
-- Home page with hero, quick-access cards, English | தமிழ் language switch (resource bundles)
-- Student registration (BCrypt hashed passwords), login, logout, 30-minute session timeout, protected pages
-- Student dashboard: stats, recommended courses, eligible exams, upcoming dates, saved items, latest roadmap, notifications
-- Courses: search + filters (category, 12th group, duration, career field, interest) + pagination, detail page, save
-- Government exams: search/eligibility filters (qualification, age, category, department), detail page with dates, centers, **official source + last-updated + DEMO label**
-- Career roadmap: rule-based engine (`CareerRecommendationService`), visual timeline, saved to DB, printable (browser print)
-- Resources, nearby libraries (search by district)
-- Admin panel: dashboard + charts, students, CRUD for courses / exams (+dates, centers) / resources / libraries / notifications, reports, change password
+KALVI is a web-based career guidance platform developed using **Advanced Java (Servlets, JSP, JDBC) and MySQL**. It helps students, especially those in Tamil Nadu, explore higher education opportunities, discover career paths, check government examination eligibility, and generate personalized career roadmaps.
 
-## 2. Technology stack
-Java 17, Servlet 6 / JSP 3.1 (Jakarta EE 10), JSTL 3, JDBC, MySQL 8, Maven, **Apache Tomcat 10.1**, Bootstrap 5, Font Awesome, Chart.js (CDN), jBCrypt.
+The platform provides a centralized system for students to explore courses, access educational resources, discover government exams, and plan their future careers.
 
-## 3. Architecture
-`JSP view  ←  Servlet controller  →  Service (CareerRecommendationService)  →  DAO  →  JDBC (Jdbc helper, PreparedStatement only)  →  MySQL`
-Filters: `EncodingFilter`, `AuthenticationFilter` (/student/*), `AdminAuthorizationFilter` (/admin/*). JSPs live in `WEB-INF/views` so they can only be reached through servlets.
+---
 
-## 4. Project structure
+## 🚀 Key Features
+
+### 👨‍🎓 Student Module
+- Student registration and secure login.
+- Password hashing using BCrypt.
+- Personalized student dashboard.
+- Course recommendations based on academic background and interests.
+- Search and filter courses.
+- Save courses and government examinations.
+- Personalized career roadmap generation.
+- Printable career roadmap.
+- Notifications and upcoming examination dates.
+- English and Tamil language support.
+
+### 📚 Course Management
+- Browse courses after 12th standard.
+- Search courses by name.
+- Filter by:
+  - 12th standard group.
+  - Course category.
+  - Duration.
+  - Career field.
+  - Student interests.
+- Course details and saved courses.
+- Pagination for course listings.
+
+### 🏛️ Government Examination Module
+- Explore government examinations.
+- Check eligibility requirements.
+- Filter by qualification, age, category, and department.
+- View examination dates and examination centers.
+- Official source links and last-updated information.
+- Clearly labelled demonstration data.
+
+### 🗺️ Career Roadmap
+- Rule-based career recommendation engine.
+- Personalized course and career suggestions.
+- Visual career roadmap timeline.
+- Save recommendations to the database.
+- Print-friendly roadmap.
+
+### 📖 Educational Resources
+- Learning and career guidance resources.
+- Nearby library search by district.
+- Centralized educational information.
+
+### 🔐 Admin Module
+- Admin dashboard with charts and statistics.
+- Manage student records.
+- Add, update, and delete courses.
+- Manage government examinations.
+- Manage examination dates and centers.
+- Manage educational resources and libraries.
+- Send notifications.
+- Generate reports.
+- Change admin password.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Programming Language | Java 17 |
+| Backend | Java Servlets 6 |
+| Frontend | JSP, HTML, CSS, JavaScript |
+| Database | MySQL 8 |
+| Database Connectivity | JDBC |
+| Web Server | Apache Tomcat 10.1 |
+| Build Tool | Apache Maven |
+| UI Framework | Bootstrap 5 |
+| Icons | Font Awesome |
+| Charts | Chart.js |
+| Template Engine | JSTL 3 |
+| Password Security | jBCrypt |
+| Architecture | MVC Architecture |
+
+---
+
+## 🏗️ System Architecture
+
+The project follows the **Model-View-Controller (MVC)** architecture with separate service and DAO layers.
+
+```text
+           STUDENT / ADMIN
+                  |
+                  v
+             JSP VIEWS
+                  |
+                  v
+          SERVLET CONTROLLERS
+                  |
+                  v
+            SERVICE LAYER
+                  |
+        CareerRecommendationService
+                  |
+                  v
+               DAO LAYER
+                  |
+                  v
+            JDBC CONNECTION
+                  |
+                  v
+              MYSQL DB
 ```
+
+### Security Components
+
+- `EncodingFilter` – Handles request encoding.
+- `AuthenticationFilter` – Protects student pages.
+- `AdminAuthorizationFilter` – Restricts admin pages.
+- BCrypt – Secure password hashing.
+- PreparedStatement – Protects database queries against SQL injection.
+- Session timeout – Automatically expires inactive sessions after 30 minutes.
+
+JSP files are stored inside `WEB-INF/views` to prevent direct access.
+
+---
+
+## 📁 Project Structure
+
+```text
 Kalvi/
+│
 ├── pom.xml
-├── database.sql                      (schema + DEMO data)
-└── src/main
-    ├── java/com/kalvi/{model,dao,service,controller,controller/admin,filter,util}
-    ├── resources/{db.properties,messages*.properties}
-    └── webapp/{index.jsp,about.jsp,error.jsp,css,js,images,WEB-INF/{web.xml,jspf,tags,views,views/admin}}
+├── database.sql
+│
+└── src/
+    └── main/
+        ├── java/
+        │   └── com/kalvi/
+        │       ├── model/
+        │       ├── dao/
+        │       ├── service/
+        │       ├── controller/
+        │       │   └── admin/
+        │       ├── filter/
+        │       └── util/
+        │
+        ├── resources/
+        │   ├── db.properties
+        │   ├── messages.properties
+        │   └── messages_ta.properties
+        │
+        └── webapp/
+            ├── index.jsp
+            ├── about.jsp
+            ├── error.jsp
+            ├── css/
+            ├── js/
+            ├── images/
+            └── WEB-INF/
+                ├── web.xml
+                ├── jspf/
+                ├── tags/
+                └── views/
+                    └── admin/
 ```
 
-## 5. Database design (kalvi_db)
-users, students, admins, course_categories, courses, government_exams, exam_dates, exam_centers, resources, libraries, notifications, saved_courses, saved_exams, career_recommendations – with PK/FK (ON DELETE CASCADE), UNIQUE(email), NOT NULL and indexes. Student → saved_courses / saved_exams / career_recommendations; course → category; exam → dates, centers.
+---
 
-## 6. Installation
-Install: JDK 17+, Maven 3.8+, MySQL 8, Apache Tomcat **10.1.x** (NOT 9 – this project uses `jakarta.*`).
+## 🗄️ Database Design
 
-### MySQL
+**Database Name:** `kalvi_db`
+
+The database contains the following main tables:
+
+| Table | Purpose |
+|---|---|
+| users | User authentication |
+| students | Student information |
+| admins | Admin information |
+| course_categories | Course categories |
+| courses | Course details |
+| government_exams | Government exam information |
+| exam_dates | Examination schedules |
+| exam_centers | Examination centers |
+| resources | Educational resources |
+| libraries | Library information |
+| notifications | Student notifications |
+| saved_courses | Saved courses |
+| saved_exams | Saved examinations |
+| career_recommendations | Personalized career roadmaps |
+
+Database relationships are maintained using primary keys, foreign keys, unique constraints, indexes, and cascading delete rules.
+
+---
+
+## 💻 Installation and Setup
+
+### Prerequisites
+
+Install the following software:
+
+1. JDK 17 or above.
+2. Apache Maven 3.8 or above.
+3. MySQL Server 8.
+4. Apache Tomcat 10.1.x.
+5. Eclipse IDE or IntelliJ IDEA (optional).
+
+**Important:** This project uses Jakarta EE 10 (`jakarta.*` packages). Use Tomcat 10.1.x, not Tomcat 9.
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Kalvi.git
+```
+
+### Step 2: Open the project
+
+```bash
+cd Kalvi
+```
+
+### Step 3: Configure MySQL
+
+Create the database and import the SQL file:
+
 ```bash
 mysql -u root -p < database.sql
 ```
-Edit `src/main/resources/db.properties` (URL / username / password). Or set env vars `KALVI_DB_URL`, `KALVI_DB_USER`, `KALVI_DB_PASSWORD`.
 
-### Build
-```bash
-mvn clean package          # produces target/Kalvi.war
+Alternatively, import `database.sql` using MySQL Workbench.
+
+### Step 4: Configure database credentials
+
+Open:
+
+`src/main/resources/db.properties`
+
+Configure your database connection:
+
+```properties
+db.url=jdbc:mysql://localhost:3306/kalvi_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+db.username=root
+db.password=YOUR_MYSQL_PASSWORD
 ```
-### Deploy on Tomcat
-Copy `target/Kalvi.war` to `<TOMCAT_HOME>/webapps/`, then start Tomcat (`bin/startup.sh` or `bin\startup.bat`).
-Open **http://localhost:8080/Kalvi/** (Admin: http://localhost:8080/Kalvi/admin/login).
-(Eclipse/IntelliJ: add Tomcat 10.1 server, run the project on it.)
 
-## 7. Demo credentials
+Alternatively, configure the environment variables:
+
+```text
+KALVI_DB_URL
+KALVI_DB_USER
+KALVI_DB_PASSWORD
+```
+
+### Step 5: Build the project
+
+Run:
+
+```bash
+mvn clean package
+```
+
+The WAR file will be generated inside:
+
+```text
+target/Kalvi.war
+```
+
+### Step 6: Deploy to Apache Tomcat
+
+Copy `Kalvi.war` into:
+
+```text
+<TOMCAT_HOME>/webapps/
+```
+
+Start Tomcat on Windows:
+
+```cmd
+bin\startup.bat
+```
+
+### Step 7: Open the application
+
+**Student Platform:**
+
+http://localhost:8080/Kalvi/
+
+**Admin Login:**
+
+http://localhost:8080/Kalvi/admin/login
+
+---
+
+## 🔑 Demo Login Credentials
+
 | Role | Email | Password |
 |---|---|---|
 | Admin | admin@kalvi.demo | Admin@123 |
-| Student | register on /register | min 8 chars, letter + number |
+| Student | Register through the application | Minimum 8 characters, including a letter and number |
 
-The admin is created (BCrypt hash) automatically at first start by `AppInitializer`. Change the password in Admin → Settings.
+The demo admin account is initialized automatically through `AppInitializer`.
 
-## 8. Data accuracy
-All sample courses/exams/dates/libraries are **DEMO data** (`is_demo=1`), clearly labelled in the UI. Exam dates are placeholders generated relative to today – they are NOT official. Admin → Government Exams lets you enter verified details, the official URL, official dates (tick “official”) and untick “sample data”. Pages show `Source: Official Website | Last Updated: dd-MM-yyyy`.
+**Security:** Change the default admin password after your first login. Never use demo credentials in a production deployment.
 
-## 9. Test cases
-1. Register with a duplicate email → “Email already registered”.
-2. Register with weak password / mismatching confirm → error messages.
-3. Login wrong password → “Invalid email or password”.
-4. Open `/student/dashboard` while logged out → redirected to login; student opening `/admin/dashboard` → 403 page.
-5. Courses: search “Java”, filter group = Commerce, category = Engineering, paginate.
-6. Save/unsave a course and an exam; check Saved Items page.
-7. Roadmap: Computer Science + Programming → B.Tech IT / B.E CSE / BCA near the top; print preview shows only the roadmap.
-8. Exams: qualification = 12th, age = 17 → NDA appears, Group 4 does not (min age 18).
-9. Switch to தமிழ் → navbar/hero change language.
-10. Admin: add/edit/delete a course; add exam, then date and center; check “Last updated” changes; delete with confirm dialog.
-11. Stop MySQL → friendly “could not connect to the database” page (no stack trace).
-12. Wait 30 min idle → “session expired” message.
+---
 
-## 10. Troubleshooting
-- **404 / ClassNotFound `javax.servlet`** → you used Tomcat 9; use 10.1.
-- **“Communications link failure” / DB error page** → MySQL not running or wrong `db.properties`.
-- **Access denied for user** → fix username/password; for MySQL 8 the URL already has `allowPublicKeyRetrieval=true`.
-- **Tamil shows as ???** → keep files UTF-8 (pom sets UTF-8); don’t re-save `.properties` in ANSI.
-- **Styles/icons missing** → Bootstrap/Font Awesome/Chart.js load from CDN: needs internet.
-- **Admin login fails** → check Tomcat log for “demo admin created”; make sure `database.sql` was imported before first start.
-- **Wrong URL** → context path = WAR name (`Kalvi.war` → `/Kalvi/`).
+## 🧪 Test Cases
 
-## 11. Future enhancements
-Email verification & password reset, CSRF tokens, connection pool (HikariCP), more languages (add `messages_xx.properties`), admin import of exam notifications, maps for libraries, cut-off/college module, unit tests.
+The following scenarios can be used to verify the application:
 
-## Notes on design choices
-Search servlets are merged into the list servlets (`/courses`, `/exams`); JSPs are under WEB-INF (not directly accessible); one JSP per admin entity switches between list and form.
+| No. | Test Scenario | Expected Result |
+|---|---|---|
+| 1 | Register with duplicate email | Email already registered |
+| 2 | Register with weak password | Validation error |
+| 3 | Login with incorrect password | Invalid credentials |
+| 4 | Access student dashboard without login | Redirect to login |
+| 5 | Student accesses admin dashboard | 403 Forbidden |
+| 6 | Search and filter courses | Matching courses displayed |
+| 7 | Save and unsave courses | Saved items updated |
+| 8 | Generate career roadmap | Personalized recommendations |
+| 9 | Check government exam eligibility | Eligible examinations displayed |
+| 10 | Switch language | English/Tamil content changes |
+| 11 | Admin manages courses and exams | CRUD operations successful |
+| 12 | MySQL connection unavailable | Friendly database error page |
+| 13 | Session inactive for 30 minutes | Session expires |
+
+---
+
+## 📌 Data Accuracy and Limitations
+
+- Sample courses, examinations, dates, and libraries are demonstration data.
+- Government examination dates are placeholders and are not official notifications.
+- Official examination information must be verified through the respective government websites.
+- Admin users can update examination information and mark verified details as official.
+- Official sources and last-updated dates are displayed where verified information is entered.
+- The platform is intended for educational and academic demonstration purposes.
+
+---
+
+## 🔮 Future Enhancements
+
+- Email verification.
+- Forgot password and password reset.
+- CSRF protection.
+- HikariCP database connection pooling.
+- Additional regional languages.
+- Government examination notification imports.
+- College search and admission cut-off information.
+- Interactive maps for nearby libraries.
+- Automated unit and integration testing.
+
+---
+
+## 🎯 Project Objectives
+
+1. Help students make informed decisions after completing 12th standard.
+2. Provide centralized information about courses and career opportunities.
+3. Simplify government examination eligibility checking.
+4. Generate personalized career roadmaps.
+5. Provide administrators with an efficient information management platform.
+
+---
+
+
+⭐ If you find this project useful, consider giving the repository a star!
+
+**Project Domain:** Advanced Java | Web Application Development | Career Guidance
